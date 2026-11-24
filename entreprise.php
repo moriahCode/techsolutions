@@ -19,7 +19,8 @@ $equipe = $requete->fetchAll();
 
     <h1>À propos de TechSolutions</h1>
     <p class="accent">Une équipe locale, proche de ses clients.</p>
-    <p>TechSolutions accompagne les petites entreprises de Brive-la-Gaillarde dans la gestion de leur informatique : installation, maintenance, sauvegarde et assistance.</p>
+    <p> Une equipe à votre service depuis <?php echo $creation; ?></p>
+    <p>Soit <?php echo date("Y") - $creation; ?> ans d'experience au service des entreprises de la region . </p>
 
     <h2>Nos équipes</h2>
     <ul>

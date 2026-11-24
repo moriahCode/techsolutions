@@ -39,7 +39,7 @@ $utilisateurs = $requete->fetchAll();
     <h2>Les comptes du personnel</h2>
 
     <p>Nombre de comptes : <?php echo count($utilisateurs); ?></p>
-
+    <p><a href="ajouter.php">Ajouter un compte</a></p>
     <table width="100%" border="1">
     <tr>
         <th>Prénom</th>
