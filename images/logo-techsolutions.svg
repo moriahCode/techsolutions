@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 54" role="img" aria-labelledby="title">
+  <title id="title">TechSolutions</title>
+  <rect x="2" y="5" width="44" height="44" rx="10" fill="#B18A5B"/>
+  <path d="M13 18h22M24 13v22M14 35h20" stroke="#111110" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="13" cy="18" r="3" fill="#F5F0E6"/><circle cx="35" cy="18" r="3" fill="#F5F0E6"/><circle cx="14" cy="35" r="3" fill="#F5F0E6"/><circle cx="35" cy="35" r="3" fill="#F5F0E6"/>
+  <text x="56" y="27" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#F5F0E6">Tech</text>
+  <text x="56" y="44" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#B18A5B">Solutions</text>
+</svg>
