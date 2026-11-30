@@ -1,2 +1,4 @@
-<?php include("info");?>
-<p id="pied"><?php echo $entreprise . " - " . $ville . " - " . $telephone . " - " . date("Y"); ?></p>
+<?php include "infos.php"; ?>
+<footer id="pied">
+    <?php echo $entreprise . " - " . $ville . " - " . $telephone . " - " . date("Y"); ?>
+</footer>
