@@ -17,6 +17,7 @@ body {
     padding: 15px;
     margin: 0 0 30px 0;
     text-align: center;
+    align-items: center;
 }
 
 .menu a {
@@ -26,10 +27,11 @@ body {
     display: inline-block;
 }
 
-/* Logo simple en texte */
-.menu .logo {
-    font-size: 20px;
-    font-weight: bold;
+/* Logo TechSolutions */
+.menu .logo img {
+    display: block;
+    height: 48px;
+    width: auto;
 }
 
 /* Lien de la page affichée */
@@ -57,33 +59,29 @@ a {
     color: #8B673D;
 }
 
-
 th {
     background-color: #111110;
     color: #F5F0E6;
 }
 table {
     border-collapse: collapse;
-    
 }
 
 th, td {
     border: 1px solid black;
     padding: 8px;
-    
 }
 
 /*.menu li:last-child {
     margin-left: auto;
 }
-*/  
+*/
 #pied {
     text-align: center;
     margin-top: 30px;
     font-size: 14px;
     color: #111110;
 }
-
 
 /* Formulaire de connexion */
 .formulaire {
