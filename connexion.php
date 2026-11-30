@@ -12,7 +12,7 @@ $equipe = $requete->fetchAll();
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130-logo-fix">
     <title>Connexion - TechSolutions</title>
 </head>
 <body>
