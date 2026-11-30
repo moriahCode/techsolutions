@@ -15,7 +15,7 @@ include "inc/infos.php";
   <head>
     <meta charset="utf-8">
     <title>TechSolutions : mon espace</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130-logo-fix">
   </head>
   <body>
     <?php include "inc/menu.php"; ?>
