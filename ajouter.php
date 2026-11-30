@@ -2,7 +2,7 @@
 <?php
 session_start();
 
-// Page réservée aux personnes connectées
+// Page réservée aux personnes connectée
 if (!isset($_SESSION["id"])) {
     header("Location: connexion.php");
     exit;
