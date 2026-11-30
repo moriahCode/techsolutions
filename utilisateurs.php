@@ -27,7 +27,7 @@ $utilisateurs = $requete->fetchAll();
 <head>
     <meta charset="UTF-8">
     <title>TechSolutions : gestion des utilisateurs</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/style.css?v=20261130-logo-fix">
 </head>
 
 <body>
