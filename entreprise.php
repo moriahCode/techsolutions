@@ -22,8 +22,8 @@ include "inc/infos.php";
 
     <div class="info-panel">
         <h2>Notre entreprise</h2>
-        <p>TechSolutions accompagne les petites entreprises de Brive-la-Gaillarde depuis <?php echo htmlspecialchars((string) $creation); ?>.</p>
-        <p>Depuis <?php echo htmlspecialchars((string) (date("Y") - $creation)); ?> ans, nous proposons des services de maintenance, d'installation et d'assistance informatique.</p>
+        <p>TechSolutions accompagne les petites entreprises de Brive-la-Gaillarde depuis <?php echo $creation; ?>.</p>
+        <p>Depuis <?php echo (date("Y") - $creation); ?> ans, nous proposons des services de maintenance, d'installation et d'assistance informatique.</p>
         <p>Notre équipe réunit des compétences complémentaires pour accompagner les professionnels dans leurs projets informatiques.</p>
     </div>
 
