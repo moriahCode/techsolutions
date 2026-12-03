@@ -51,15 +51,15 @@ $utilisateurs = $requete->fetchAll();
                 </tr>
                 <?php foreach ($utilisateurs as $u) { ?>
                 <tr>
-                    <td><?php echo htmlspecialchars($u["prenom"]); ?></td>
-                    <td><?php echo htmlspecialchars($u["nom"]); ?></td>
-                    <td><?php echo htmlspecialchars($u["service"]); ?></td>
-                    <td><?php echo htmlspecialchars($u["role"]); ?></td>
+                    <td><?php echo $u["prenom"]; ?></td>
+                    <td><?php echo $u["nom"]; ?></td>
+                    <td><?php echo $u["service"]; ?></td>
+                    <td><?php echo $u["role"]; ?></td>
                     <td>
                         <?php if ($u["id"] != $_SESSION["id"]) { ?>
                         <form action="supprimer.php" method="post">
                             <input type="hidden" name="id" value="<?php echo (int) $u["id"]; ?>">
-                            <input type="hidden" name="jeton" value="<?php echo htmlspecialchars($_SESSION["jeton_admin"]); ?>">
+                            <input type="hidden" name="jeton" value="<?php echo $_SESSION["jeton_admin"]; ?>">
                             <button type="submit" class="bouton-supprimer">Supprimer</button>
                         </form>
                         <?php } else { ?>
