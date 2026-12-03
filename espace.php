@@ -13,23 +13,32 @@ include "inc/infos.php";
 <!DOCTYPE html>
 <html lang="fr">
   <head>
-    <meta charset="utf-8">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechSolutions : mon espace</title>
-    <link rel="stylesheet" href="css/style.css?v=20261130-logo-fix">
+    <link rel="stylesheet" href="css/style.css?v=20261203-rgpd">
   </head>
   <body>
     <?php include "inc/menu.php"; ?>
 
-    <h1>Mon espace</h1>
-    <p class="slogan">Bonjour <?php echo $_SESSION["prenom"] . " " . $_SESSION["nom"]; ?> !</p>
+    <div class="page-wrap login-wrap">
+      <div class="page-heading">
+        <p class="hero-label">Espace personnel</p>
+        <h1>Mon espace</h1>
+        <p class="hero-lead">Bonjour <?php echo htmlspecialchars($_SESSION["prenom"] . " " . $_SESSION["nom"]); ?> !</p>
+      </div>
 
-    <p>Service : <?php echo $_SESSION["service"]; ?></p>
-    <p>Rôle : <?php echo $_SESSION["role"]; ?></p>
+      <div class="info-panel">
+        <p><strong>Service :</strong> <?php echo htmlspecialchars($_SESSION["service"]); ?></p>
+        <p><strong>Rôle :</strong> <?php echo htmlspecialchars($_SESSION["role"]); ?></p>
+        <p><a class="button-link" href="modifier-profil.php">Consulter ou modifier mes informations</a></p>
+        <p><a href="deconnexion.php">Se déconnecter</a></p>
+        <?php if ($_SESSION["role"] == "admin") { ?>
+          <p><a href="utilisateurs.php">Gérer les utilisateurs</a></p>
+        <?php } ?>
+      </div>
+    </div>
 
-    <p><a href="deconnexion.php">Se déconnecter</a></p>
-    <?php if ($_SESSION["role"] == "admin") { ?>
-    <p><a href="utilisateurs.php">Gérer les utilisateurs</a></p>
-    <?php } ?> 
     <?php include "inc/pied.php"; ?>
   </body>
 </html>
