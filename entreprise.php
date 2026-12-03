@@ -1,16 +1,12 @@
 <?php
 include "inc/infos.php";
-require "inc/bdd.php";
-
-$requete = $pdo->query("SELECT prenom, nom, service FROM utilisateurs ORDER BY nom");
-$equipe = $requete->fetchAll();
 ?>
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css?v=20261203-pages">
+    <link rel="stylesheet" href="css/style.css?v=20261203-rgpd">
     <title>L'entreprise - TechSolutions</title>
 </head>
 <body>
@@ -26,20 +22,10 @@ $equipe = $requete->fetchAll();
 
     <div class="info-panel">
         <h2>Notre entreprise</h2>
-        <p>TechSolutions accompagne les petites entreprises de Brive-la-Gaillarde depuis <?php echo $creation; ?>.</p>
-        <p>Depuis <?php echo date("Y") - $creation; ?> ans, nous proposons des services de maintenance, d'installation et d'assistance informatique.</p>
+        <p>TechSolutions accompagne les petites entreprises de Brive-la-Gaillarde depuis <?php echo htmlspecialchars((string) $creation); ?>.</p>
+        <p>Depuis <?php echo htmlspecialchars((string) (date("Y") - $creation)); ?> ans, nous proposons des services de maintenance, d'installation et d'assistance informatique.</p>
+        <p>Notre équipe réunit des compétences complémentaires pour accompagner les professionnels dans leurs projets informatiques.</p>
     </div>
-
-    <h2>Notre équipe</h2>
-    <p>Les membres de notre équipe et leurs domaines d'intervention :</p>
-    <ul class="team-list">
-        <?php foreach ($equipe as $salarie) { ?>
-            <li>
-                <strong><?php echo htmlspecialchars($salarie["prenom"] . " " . $salarie["nom"]); ?></strong>
-                — <?php echo htmlspecialchars($salarie["service"]); ?>
-            </li>
-        <?php } ?>
-    </ul>
 
     <div class="callout">
         <div>
