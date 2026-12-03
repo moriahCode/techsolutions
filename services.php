@@ -1,72 +1,83 @@
 <?php
 include "inc/infos.php";
-require "inc/bdd.php";
-
-$requete = $pdo->query("SELECT prenom, nom, service FROM utilisateurs ORDER BY nom");
-$equipe = $requete->fetchAll();
 ?>
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <link rel="stylesheet" href="css/style.css?v=20261130-logo-fix">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="css/style.css?v=20261203-pages">
     <title>Nos services - TechSolutions</title>
 </head>
 <body>
 
 <?php include "inc/menu.php"; ?>
-    <h1>Nos services</h1>
-    <p class="accent">Tout ce que votre entreprise a besoin.</p>
 
-    <h2>Ce que nous faisons .</h2> 
+<div class="page-wrap">
+    <div class="page-heading">
+        <p class="hero-label">Nos compétences</p>
+        <h1>Nos services</h1>
+        <p class="hero-lead">Des solutions informatiques adaptées aux besoins de votre entreprise.</p>
+    </div>
 
-    <ul>
-        <li> La maintenance des postes de travail </li>
-        <li> L'installation et le suivi des réseaux </li>
-        <li> La sauvegarde des données </li>
-        <li> l'assistance aux utilisateurs par telephone</li>
-    </ul>
+    <div class="service-grid">
+        <div class="service-card">
+            <h3>Maintenance et dépannage</h3>
+            <p>Diagnostic, entretien et résolution des problèmes informatiques du quotidien.</p>
+        </div>
+        <div class="service-card">
+            <h3>Réseaux et installation</h3>
+            <p>Installation des postes de travail et mise en place de réseaux adaptés à votre activité.</p>
+        </div>
+        <div class="service-card">
+            <h3>Sauvegarde des données</h3>
+            <p>Conseils et solutions pour protéger les fichiers importants de votre entreprise.</p>
+        </div>
+    </div>
 
-    <h2> Nos formules </h2>
+    <h2>Nos formules</h2>
+    <p>Des tarifs indicatifs pour répondre à différents besoins.</p>
 
-    <table class="table" >
+    <div class="table-wrap">
+        <table class="site-table">
+            <tr>
+                <th>Formule</th>
+                <th>Ce qui est compris</th>
+                <th>Tarif HT</th>
+                <th>Tarif TTC</th>
+            </tr>
+            <tr>
+                <td>Essentiel</td>
+                <td>Intervention à la demande</td>
+                <td><?php echo $essentiel; ?> €</td>
+                <td><?php echo $essentiel * (100 + $tva) / 100; ?> €</td>
+            </tr>
+            <tr>
+                <td>Sérénité</td>
+                <td>Accompagnement régulier</td>
+                <td><?php echo $serenite; ?> €</td>
+                <td><?php echo $serenite * (100 + $tva) / 100; ?> €</td>
+            </tr>
+            <tr>
+                <td>Premium</td>
+                <td>Accompagnement complet</td>
+                <td><?php echo $premium; ?> €</td>
+                <td><?php echo $premium * (100 + $tva) / 100; ?> €</td>
+            </tr>
+        </table>
+    </div>
+    <p class="small-note">TVA au taux de <?php echo $tva; ?> %. Tarifs indicatifs par heure.</p>
 
-        <tr>
+    <div class="callout">
+        <div>
+            <h2>Vous avez un besoin particulier ?</h2>
+            <p>Contactez-nous pour échanger sur votre projet.</p>
+        </div>
+        <a class="button-link" href="contact.php">Nous contacter</a>
+    </div>
+</div>
 
-            <th width="20%" >Formule</th>
-            <th width="40"> Ce qui est compris </th>
-            <th width="20%"> Tarif </th>
-            <th width="20%"> Tarif HT </th>
-
-        </tr>
-
-        <tr > 
-
-            <td> Essentiel </td>
-            <td> intervention à la demande  </td>
-            <td> 60 euros de l'heure </td>
-            <td> 72 euros de l'heure </td>
-
-        </tr>
-
-        <tr>
-
-            <td> Sérenité </td>
-            <td> Accompagnement regulier </td>
-            <td><?php echo $serenite; ?> euros de l'heure </td>
-            <td><?php echo $serenite * (100 + $tva) / 100; ?> euros de l'heure </td>
-        
-        </tr>
-
-        <tr>
-    <td>Premium</td>
-    <td>Accompagnement complet</td>
-    <td><?php echo $premium; ?> euros de l'heure</td>
-    <td><?php echo $premium * (100 + $tva) / 100; ?> euros de l'heure</td>
-</tr>
-    </table>
-<p>TVA au taux de <?php echo $tva; ?> %.</p>
+<?php include "inc/pied.php"; ?>
 
 </body>
 </html>
