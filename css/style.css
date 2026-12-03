@@ -362,3 +362,75 @@ button:hover {
         align-items: flex-start;
     }
 }
+
+
+/* Titres et contenus des pages internes */
+.page-heading {
+    padding: 38px 0 22px;
+}
+.page-heading h1 {
+    margin-top: 6px;
+}
+.page-heading .hero-lead {
+    margin-bottom: 0;
+}
+.info-panel {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 24px;
+    margin: 22px 0;
+}
+.info-panel h2 {
+    margin-top: 0;
+}
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.team-list {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 20px 20px 42px;
+}
+.team-list li {
+    padding: 6px 0;
+}
+.table-wrap {
+    overflow-x: auto;
+}
+.site-table {
+    width: 100%;
+    margin: 20px 0 8px;
+    background: var(--white);
+}
+.site-table td:first-child {
+    font-weight: bold;
+}
+.small-note {
+    color: var(--muted);
+    font-size: 14px;
+}
+.login-wrap {
+    max-width: 720px;
+    min-height: 65vh;
+    padding-bottom: 40px;
+}
+.login-form {
+    width: 100%;
+}
+.login-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+.login-form input {
+    width: 100%;
+}
+@media (max-width: 700px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
