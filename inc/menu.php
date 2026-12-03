@@ -1,5 +1,7 @@
 <header class="site-header">
-    <a href="index.php" class="brand">TS | TechSolutions</a>
+    <a href="index.php" class="brand">
+        <img src="images/logo-techsolutions.svg" alt="TechSolutions">
+    </a>
 
     <nav>
         <ul class="menu">
