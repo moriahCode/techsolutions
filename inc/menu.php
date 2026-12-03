@@ -1,8 +1,13 @@
-<ul class="menu">
-    <li><a href="index.php" class="logo">TS | TechSolutions</a></li>
-    <li><a href="index.php" class="actif">Accueil</a></li>
-    <li><a href="services.php">Nos services</a></li>
-    <li><a href="entreprise.php">L'entreprise</a></li>
-    <li><a href="contact.php">Contact</a></li>
-    <li><a class="lien-menu" href="connexion.php">Espace salariés</a></li>
-</ul>
+<header class="site-header">
+    <a href="index.php" class="brand">TS | TechSolutions</a>
+
+    <nav>
+        <ul class="menu">
+            <li><a href="index.php" class="actif">Accueil</a></li>
+            <li><a href="services.php">Nos services</a></li>
+            <li><a href="entreprise.php">L'entreprise</a></li>
+            <li><a href="contact.php">Contact</a></li>
+            <li><a href="connexion.php" class="nav-account">Espace salariés</a></li>
+        </ul>
+    </nav>
+</header>
