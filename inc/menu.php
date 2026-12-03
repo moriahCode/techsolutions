@@ -12,6 +12,7 @@ $page = basename($_SERVER["PHP_SELF"]);
             <li><a href="entreprise.php" <?php if ($page == "entreprise.php") echo 'class="actif"'; ?>>L'entreprise</a></li>
             <li><a href="actualites.php" <?php if ($page == "actualites.php") echo 'class="actif"'; ?>>Actualités</a></li>
             <li><a href="contact.php" <?php if ($page == "contact.php") echo 'class="actif"'; ?>>Contact</a></li>
+            <li><a href="politique-confidentialite.php" <?php if ($page == "politique-confidentialite.php") echo 'class="actif"'; ?>>Confidentialité</a></li>
             <li><a class="nav-account" href="connexion.php">Espace salariés</a></li>
         </ul>
     </nav>
