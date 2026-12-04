@@ -16,7 +16,7 @@ include "inc/infos.php";
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechSolutions : mon espace</title>
-    <link rel="stylesheet" href="css/style.css?v=20261203-rgpd">
+    <link rel="stylesheet" href="css/style.css?v=20261204-bleu-gris">
   </head>
   <body>
     <?php include "inc/menu.php"; ?>
