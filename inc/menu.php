@@ -9,7 +9,8 @@
             <li><a href="services.php">Nos services</a></li>
             <li><a href="entreprise.php">L'entreprise</a></li>
             <li><a href="contact.php">Contact</a></li>
-            <li><a href="connexion.php" class="nav-account">Espace salariés</a></li>
+            <li><a href="connexion-client.php" class="nav-account">Espace client</a></li>
+            <li><a href="connexion.php">Espace salariés</a></li>
         </ul>
     </nav>
 </header>
