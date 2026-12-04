@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css?v=20261203-simple-html">
+    <link rel="stylesheet" href="css/style.css?v=20261204-bleu-gris">
     <title>Actualités - TechSolutions</title>
 </head>
 <body>
