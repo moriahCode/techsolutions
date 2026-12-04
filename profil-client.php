@@ -77,7 +77,8 @@ if (!$client) {
     <?php if ($message != "") { ?><p class="accent"><?php echo htmlspecialchars($message); ?></p><?php } ?>
     <?php if ($erreur != "") { ?><p class="erreur"><?php echo htmlspecialchars($erreur); ?></p><?php } ?>
 
-    <form class="formulaire login-form" method="post" action="profil-client.php">\n        <input type="hidden" name="jeton" value="<?php echo htmlspecialchars($_SESSION["jeton_client"]); ?>">
+    <form class="formulaire login-form" method="post" action="profil-client.php">
+        <input type="hidden" name="jeton" value="<?php echo htmlspecialchars($_SESSION["jeton_client"]); ?>">
         <p><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" maxlength="50" value="<?php echo htmlspecialchars($client["prenom"]); ?>" required></p>
         <p><label for="nom">Nom</label><input type="text" id="nom" name="nom" maxlength="50" value="<?php echo htmlspecialchars($client["nom"]); ?>" required></p>
         <p><label for="email">Adresse email</label><input type="email" id="email" name="email" maxlength="150" value="<?php echo htmlspecialchars($client["email"]); ?>" required></p>
