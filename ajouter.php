@@ -23,7 +23,7 @@ include "inc/infos.php";
 <head>
     <meta charset="UTF-8">
     <title>TechSolutions : ajouter un compte</title>
-    <link rel="stylesheet" href="css/style.css?v=20261130-logo-fix">
+    <link rel="stylesheet" href="css/style.css?v=20261204-bleu-gris">
 </head>
 
 <body>
