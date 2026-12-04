@@ -11,7 +11,14 @@ require "inc/bdd.php";
 $message = "";
 $erreur = "";
 
+if (empty($_SESSION["jeton_client"])) {
+    $_SESSION["jeton_client"] = bin2hex(random_bytes(32));
+}
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
+    if (!isset($_POST["jeton"]) || !hash_equals($_SESSION["jeton_client"], $_POST["jeton"])) {
+        $erreur = "La demande n'a pas pu être vérifiée. Rechargez la page et recommencez.";
+    } else {
     $prenom = trim($_POST["prenom"] ?? "");
     $nom = trim($_POST["nom"] ?? "");
     $email = strtolower(trim($_POST["email"] ?? ""));
@@ -35,7 +42,9 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $_SESSION["client_prenom"] = $prenom;
             $_SESSION["client_nom"] = $nom;
             $message = "Vos informations ont été mises à jour.";
+            $_SESSION["jeton_client"] = bin2hex(random_bytes(32));
         }
+    }
     }
 }
 
@@ -68,7 +77,7 @@ if (!$client) {
     <?php if ($message != "") { ?><p class="accent"><?php echo htmlspecialchars($message); ?></p><?php } ?>
     <?php if ($erreur != "") { ?><p class="erreur"><?php echo htmlspecialchars($erreur); ?></p><?php } ?>
 
-    <form class="formulaire login-form" method="post" action="profil-client.php">
+    <form class="formulaire login-form" method="post" action="profil-client.php">\n        <input type="hidden" name="jeton" value="<?php echo htmlspecialchars($_SESSION["jeton_client"]); ?>">
         <p><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" maxlength="50" value="<?php echo htmlspecialchars($client["prenom"]); ?>" required></p>
         <p><label for="nom">Nom</label><input type="text" id="nom" name="nom" maxlength="50" value="<?php echo htmlspecialchars($client["nom"]); ?>" required></p>
         <p><label for="email">Adresse email</label><input type="email" id="email" name="email" maxlength="150" value="<?php echo htmlspecialchars($client["email"]); ?>" required></p>
