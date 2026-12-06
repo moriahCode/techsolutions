@@ -24,7 +24,7 @@ $utilisateurs = $requete->fetchAll();
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TechSolutions : gestion des utilisateurs</title>
-    <link rel="stylesheet" href="css/style.css?v=20261204-bleu-gris">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -54,7 +54,7 @@ $utilisateurs = $requete->fetchAll();
                     <td>
                         <?php if ($u["id"] != $_SESSION["id"]) { ?>
                         <form action="supprimer.php" method="post">
-                            <input type="hidden" name="id" value="<?php echo (int) $u["id"]; ?>">">
+                            <input type="hidden" name="id" value="<?php echo (int) $u["id"]; ?>">
                             <button type="submit" class="bouton-supprimer">Supprimer</button>
                         </form>
                         <?php } else { ?>
