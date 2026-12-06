@@ -48,7 +48,7 @@ if (!$existant) {
 <head>
     <meta charset="UTF-8">
     <title>TechSolutions : ajouter un compte</title>
-    <link rel="stylesheet" href="css/style.css?v=20261204-bleu-gris">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
