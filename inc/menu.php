@@ -6,7 +6,7 @@
 
     <nav>
         <ul class="menu">
-            <li><a href="index.php" class="actif">Accueil</a></li>
+            <li><a href="index.php" >Accueil</a></li>
             <li><a href="services.php">Nos services</a></li>
             <li><a href="entreprise.php">L'entreprise</a></li>
             <li><a href="contact.php">Contact</a></li>
