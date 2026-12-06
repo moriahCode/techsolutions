@@ -11,23 +11,14 @@ require "inc/bdd.php";
 $message = "";
 $erreur = "";
 
-if (empty($_SESSION["jeton_client"])) {
-    $_SESSION["jeton_client"] = bin2hex(random_bytes(32));
-}
-
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (!isset($_POST["jeton"]) || !hash_equals($_SESSION["jeton_client"], $_POST["jeton"])) {
-        $erreur = "La demande n'a pas pu être vérifiée. Rechargez la page et recommencez.";
-    } else {
-    $prenom = trim($_POST["prenom"] ?? "");
-    $nom = trim($_POST["nom"] ?? "");
-    $email = strtolower(trim($_POST["email"] ?? ""));
-    $telephone = trim($_POST["telephone"] ?? "");
+    $prenom = $_POST["prenom"] ?? "";
+    $nom = $_POST["nom"] ?? "";
+    $email = $_POST["email"] ?? "";
+    $telephone = $_POST["telephone"] ?? "";
 
     if ($prenom == "" || $nom == "" || $email == "") {
         $erreur = "Le prénom, le nom et l'adresse email sont obligatoires.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreur = "Veuillez saisir une adresse email valide.";
     } else {
         $requete = $pdo->prepare("SELECT id FROM clients WHERE email = ? AND id != ?");
         $requete->execute([$email, $_SESSION["client_id"]]);
@@ -38,13 +29,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         } else {
             $requete = $pdo->prepare("UPDATE clients SET prenom = ?, nom = ?, email = ?, telephone = ? WHERE id = ?");
             $requete->execute([$prenom, $nom, $email, $telephone, $_SESSION["client_id"]]);
-
             $_SESSION["client_prenom"] = $prenom;
             $_SESSION["client_nom"] = $nom;
             $message = "Vos informations ont été mises à jour.";
-            $_SESSION["jeton_client"] = bin2hex(random_bytes(32));
         }
-    }
     }
 }
 
@@ -77,8 +65,7 @@ if (!$client) {
     <?php if ($message != "") { ?><p class="accent"><?php echo htmlspecialchars($message); ?></p><?php } ?>
     <?php if ($erreur != "") { ?><p class="erreur"><?php echo htmlspecialchars($erreur); ?></p><?php } ?>
 
-    <form class="formulaire login-form" method="post" action="profil-client.php">
-        <input type="hidden" name="jeton" value="<?php echo htmlspecialchars($_SESSION["jeton_client"]); ?>">
+    <form class="formulaire login-form" method="post" action="profil-client.php">">
         <p><label for="prenom">Prénom</label><input type="text" id="prenom" name="prenom" maxlength="50" value="<?php echo htmlspecialchars($client["prenom"]); ?>" required></p>
         <p><label for="nom">Nom</label><input type="text" id="nom" name="nom" maxlength="50" value="<?php echo htmlspecialchars($client["nom"]); ?>" required></p>
         <p><label for="email">Adresse email</label><input type="email" id="email" name="email" maxlength="150" value="<?php echo htmlspecialchars($client["email"]); ?>" required></p>
