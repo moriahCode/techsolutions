@@ -36,7 +36,7 @@ if ($utilisateur && password_verify($motdepasse, $utilisateur["mot_de_passe"])) 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion - TechSolutions</title>
-    <link rel="stylesheet" href="css/style.css?v=20261203-rgpd">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <?php include "inc/menu.php"; ?>
