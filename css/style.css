@@ -98,7 +98,7 @@ p {
     font-size: 18px;
 }
 
-.page-heading { padding: 30px 0 20px; text-align: center; }
+.page-heading { padding: 30px 0 20px; text-align: left; }
 .page-heading h1 { margin-top: 6px; }
 
 /* Accueil */
