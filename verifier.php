@@ -9,7 +9,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
 }
 
 // Récupérer les informations saisies
-$identifiant = trim($_POST["identifiant"] ?? "");
+$identifiant = $_POST["identifiant"] ?? "";
 $motdepasse = $_POST["motdepasse"] ?? "";
 
 // Rechercher le compte correspondant à l'identifiant
@@ -19,9 +19,6 @@ $utilisateur = $requete->fetch();
 
 // Vérifier le mot de passe à partir de son empreinte
 if ($utilisateur && password_verify($motdepasse, $utilisateur["mot_de_passe"])) {
-    // Renouveler l'identifiant de session après la connexion
-    session_regenerate_id(true);
-
     $_SESSION["id"] = $utilisateur["id"];
     $_SESSION["identifiant"] = $utilisateur["identifiant"];
     $_SESSION["prenom"] = $utilisateur["prenom"];
