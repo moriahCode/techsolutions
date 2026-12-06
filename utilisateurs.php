@@ -47,10 +47,10 @@ $utilisateurs = $requete->fetchAll();
                 </tr>
                 <?php foreach ($utilisateurs as $u) { ?>
                 <tr>
-                    <td><?php echo $u["prenom"]; ?></td>
-                    <td><?php echo $u["nom"]; ?></td>
-                    <td><?php echo $u["service"]; ?></td>
-                    <td><?php echo $u["role"]; ?></td>
+                    <td><?php echo htmlspecialchars($u["prenom"]); ?></td>
+                    <td><?php echo htmlspecialchars($u["nom"]); ?></td>
+                    <td><?php echo htmlspecialchars($u["service"]); ?></td>
+                    <td><?php echo htmlspecialchars($u["role"]); ?></td>
                     <td>
                         <?php if ($u["id"] != $_SESSION["id"]) { ?>
                         <form action="supprimer.php" method="post">
