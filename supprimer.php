@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Seul un administrateur connecté peut supprimer un compte
 if (!isset($_SESSION["id"])) {
     header("Location: connexion.php");
     exit;
@@ -12,20 +11,16 @@ if ($_SESSION["role"] != "admin") {
     exit;
 }
 
-// La suppression doit venir du formulaire et contenir le bon jeton
-if ($_SERVER["REQUEST_METHOD"] != "POST"
-    || !isset($_POST["jeton"], $_SESSION["jeton_admin"])
-    || !hash_equals($_SESSION["jeton_admin"], $_POST["jeton"])) {
+if ($_SERVER["REQUEST_METHOD"] != "POST") {
     header("Location: utilisateurs.php");
     exit;
 }
 
 require "inc/bdd.php";
 
-$id = filter_input(INPUT_POST, "id", FILTER_VALIDATE_INT);
+$id = (int) ($_POST["id"] ?? 0);
 
-// Un administrateur ne peut pas supprimer son propre compte depuis cette page
-if ($id && $id != $_SESSION["id"]) {
+if ($id > 0 && $id != $_SESSION["id"]) {
     $requete = $pdo->prepare("DELETE FROM utilisateurs WHERE id = ?");
     $requete->execute([$id]);
 }
