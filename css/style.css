@@ -98,7 +98,7 @@ p {
     font-size: 18px;
 }
 
-.page-heading { padding: 30px 0 20px; }
+.page-heading { padding: 30px 0 20px; text-align: center; }
 .page-heading h1 { margin-top: 6px; }
 
 /* Accueil */
@@ -219,7 +219,8 @@ th, td {
 }
 
 .login-wrap { max-width: 720px; padding-bottom: 40px; }
-.login-form { width: 100%; }
+.login-form { width: 100%; max-width: 500px;
+    margin: 30px auto 0;}
 
 .login-form label {
     display: block;

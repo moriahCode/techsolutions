@@ -1,3 +1,4 @@
+
 <header class="site-header">
     <a href="index.php" class="brand">
         <img src="images/logo-techsolutions.svg?v=20261204-bleu-gris" alt="TechSolutions">
