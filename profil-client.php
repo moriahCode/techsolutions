@@ -19,6 +19,8 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($prenom == "" || $nom == "" || $email == "") {
         $erreur = "Le prénom, le nom et l'adresse email sont obligatoires.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreur = "Veuillez saisir une adresse email valide.";
     } else {
         $requete = $pdo->prepare("SELECT id FROM clients WHERE email = ? AND id != ?");
         $requete->execute([$email, $_SESSION["client_id"]]);
