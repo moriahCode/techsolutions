@@ -70,10 +70,10 @@ include "inc/infos.php";
     </div>
 
     <?php if ($message != "") { ?>
-        <p class="accent"><?php echo htmlspecialchars($message); ?></p>
+        <p class="accent"><?php echo ($message); ?></p>
     <?php } ?>
     <?php if ($erreur != "") { ?>
-        <p class="erreur"><?php echo htmlspecialchars($erreur); ?></p>
+        <p class="erreur"><?php echo ($erreur); ?></p>
     <?php } ?>
 
     <form class="formulaire login-form" method="post" action="modifier-profil.php">
