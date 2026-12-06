@@ -1,7 +1,6 @@
 <?php
 session_start();
 
-// Seules les personnes connectées peuvent consulter et modifier leur profil
 if (!isset($_SESSION["id"])) {
     header("Location: connexion.php");
     exit;
@@ -9,45 +8,32 @@ if (!isset($_SESSION["id"])) {
 
 require "inc/bdd.php";
 
-if (empty($_SESSION["jeton"])) {
-    $_SESSION["jeton"] = bin2hex(random_bytes(32));
-}
-
 $message = "";
 $erreur = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    if (!isset($_POST["jeton"]) || !hash_equals($_SESSION["jeton"], $_POST["jeton"])) {
-        $erreur = "La demande n'a pas pu être vérifiée. Rechargez la page et recommencez.";
+    $prenom = $_POST["prenom"] ?? "";
+    $nom = $_POST["nom"] ?? "";
+    $service = $_POST["service"] ?? "";
+    $identifiant = $_POST["identifiant"] ?? "";
+
+    if ($prenom == "" || $nom == "" || $service == "" || $identifiant == "") {
+        $erreur = "Tous les champs sont obligatoires.";
     } else {
-        $prenom = trim($_POST["prenom"] ?? "");
-        $nom = trim($_POST["nom"] ?? "");
-        $service = trim($_POST["service"] ?? "");
-        $identifiant = trim($_POST["identifiant"] ?? "");
+        $requete = $pdo->prepare("SELECT id FROM utilisateurs WHERE identifiant = ? AND id != ?");
+        $requete->execute([$identifiant, $_SESSION["id"]]);
+        $identifiantExistant = $requete->fetch();
 
-        if ($prenom == "" || $nom == "" || $service == "" || $identifiant == "") {
-            $erreur = "Tous les champs sont obligatoires.";
-        } elseif (strlen($identifiant) > 30 || strlen($prenom) > 50 || strlen($nom) > 50 || strlen($service) > 50) {
-            $erreur = "Un des champs dépasse la longueur autorisée.";
+        if ($identifiantExistant) {
+            $erreur = "Cet identifiant est déjà utilisé.";
         } else {
-            $requete = $pdo->prepare("SELECT id FROM utilisateurs WHERE identifiant = ? AND id != ?");
-            $requete->execute([$identifiant, $_SESSION["id"]]);
-            $identifiantExistant = $requete->fetch();
-
-            if ($identifiantExistant) {
-                $erreur = "Cet identifiant est déjà utilisé.";
-            } else {
-                $requete = $pdo->prepare("UPDATE utilisateurs SET identifiant = ?, prenom = ?, nom = ?, service = ? WHERE id = ?");
-                $requete->execute([$identifiant, $prenom, $nom, $service, $_SESSION["id"]]);
-
-                $_SESSION["identifiant"] = $identifiant;
-                $_SESSION["prenom"] = $prenom;
-                $_SESSION["nom"] = $nom;
-                $_SESSION["service"] = $service;
-
-                $message = "Vos informations ont été mises à jour.";
-                $_SESSION["jeton"] = bin2hex(random_bytes(32));
-            }
+            $requete = $pdo->prepare("UPDATE utilisateurs SET identifiant = ?, prenom = ?, nom = ?, service = ? WHERE id = ?");
+            $requete->execute([$identifiant, $prenom, $nom, $service, $_SESSION["id"]]);
+            $_SESSION["identifiant"] = $identifiant;
+            $_SESSION["prenom"] = $prenom;
+            $_SESSION["nom"] = $nom;
+            $_SESSION["service"] = $service;
+            $message = "Vos informations ont été mises à jour.";
         }
     }
 }
@@ -90,8 +76,7 @@ include "inc/infos.php";
         <p class="erreur"><?php echo htmlspecialchars($erreur); ?></p>
     <?php } ?>
 
-    <form class="formulaire login-form" method="post" action="modifier-profil.php">
-        <input type="hidden" name="jeton" value="<?php echo htmlspecialchars($_SESSION["jeton"]); ?>">
+    <form class="formulaire login-form" method="post" action="modifier-profil.php">">
         <p>
             <label for="prenom">Prénom</label>
             <input type="text" id="prenom" name="prenom" maxlength="50" value="<?php echo htmlspecialchars($utilisateur["prenom"]); ?>" required>
