@@ -55,7 +55,7 @@ include "inc/infos.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css?v=20261204-bleu-gris">
+    <link rel="stylesheet" href="css/style.css">
     <title>Mon profil - TechSolutions</title>
 </head>
 <body>
@@ -76,7 +76,7 @@ include "inc/infos.php";
         <p class="erreur"><?php echo htmlspecialchars($erreur); ?></p>
     <?php } ?>
 
-    <form class="formulaire login-form" method="post" action="modifier-profil.php">">
+    <form class="formulaire login-form" method="post" action="modifier-profil.php">
         <p>
             <label for="prenom">Prénom</label>
             <input type="text" id="prenom" name="prenom" maxlength="50" value="<?php echo htmlspecialchars($utilisateur["prenom"]); ?>" required>
