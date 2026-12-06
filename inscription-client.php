@@ -14,8 +14,12 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
     if ($prenom == "" || $nom == "" || $email == "" || $motdepasse == "" || $confirmation == "") {
         $erreur = "Veuillez remplir tous les champs obligatoires.";
+    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $erreur = "Veuillez saisir une adresse email valide.";
     } elseif ($motdepasse != $confirmation) {
         $erreur = "Les deux mots de passe ne correspondent pas.";
+    } elseif (strlen($motdepasse) < 8) {
+        $erreur = "Le mot de passe doit contenir au moins 8 caractères.";
     } else {
         $requete = $pdo->prepare("SELECT id FROM clients WHERE email = ?");
         $requete->execute([$email]);
