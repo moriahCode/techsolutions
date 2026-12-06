@@ -12,10 +12,6 @@ if ($_SESSION["role"] != "admin") {
     exit;
 }
 
-if (empty($_SESSION["jeton_admin"])) {
-    $_SESSION["jeton_admin"] = bin2hex(random_bytes(32));
-}
-
 require "inc/bdd.php";
 
 $requete = $pdo->query("SELECT id, prenom, nom, service, role FROM utilisateurs ORDER BY nom");
@@ -58,8 +54,7 @@ $utilisateurs = $requete->fetchAll();
                     <td>
                         <?php if ($u["id"] != $_SESSION["id"]) { ?>
                         <form action="supprimer.php" method="post">
-                            <input type="hidden" name="id" value="<?php echo (int) $u["id"]; ?>">
-                            <input type="hidden" name="jeton" value="<?php echo $_SESSION["jeton_admin"]; ?>">
+                            <input type="hidden" name="id" value="<?php echo (int) $u["id"]; ?>">">
                             <button type="submit" class="bouton-supprimer">Supprimer</button>
                         </form>
                         <?php } else { ?>
