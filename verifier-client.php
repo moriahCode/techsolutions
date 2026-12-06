@@ -7,7 +7,7 @@ if ($_SERVER["REQUEST_METHOD"] != "POST") {
     exit;
 }
 
-$email = strtolower(trim($_POST["email"] ?? ""));
+$email = $_POST["email"] ?? "";
 $motdepasse = $_POST["motdepasse"] ?? "";
 
 $requete = $pdo->prepare("SELECT * FROM clients WHERE email = ?");
@@ -15,7 +15,6 @@ $requete->execute([$email]);
 $client = $requete->fetch();
 
 if ($client && password_verify($motdepasse, $client["mot_de_passe"])) {
-    session_regenerate_id(true);
     $_SESSION["client_id"] = $client["id"];
     $_SESSION["client_prenom"] = $client["prenom"];
     $_SESSION["client_nom"] = $client["nom"];
