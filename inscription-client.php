@@ -5,21 +5,17 @@ require "inc/bdd.php";
 $erreur = "";
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
-    $prenom = trim($_POST["prenom"] ?? "");
-    $nom = trim($_POST["nom"] ?? "");
-    $email = strtolower(trim($_POST["email"] ?? ""));
-    $telephone = trim($_POST["telephone"] ?? "");
+    $prenom = $_POST["prenom"] ?? "";
+    $nom = $_POST["nom"] ?? "";
+    $email = $_POST["email"] ?? "";
+    $telephone = $_POST["telephone"] ?? "";
     $motdepasse = $_POST["motdepasse"] ?? "";
     $confirmation = $_POST["confirmation"] ?? "";
 
     if ($prenom == "" || $nom == "" || $email == "" || $motdepasse == "" || $confirmation == "") {
         $erreur = "Veuillez remplir tous les champs obligatoires.";
-    } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
-        $erreur = "Veuillez saisir une adresse email valide.";
     } elseif ($motdepasse != $confirmation) {
         $erreur = "Les deux mots de passe ne correspondent pas.";
-    } elseif (strlen($motdepasse) < 8) {
-        $erreur = "Le mot de passe doit contenir au moins 8 caractères.";
     } else {
         $requete = $pdo->prepare("SELECT id FROM clients WHERE email = ?");
         $requete->execute([$email]);
@@ -32,7 +28,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $requete = $pdo->prepare("INSERT INTO clients (email, mot_de_passe, prenom, nom, telephone) VALUES (?, ?, ?, ?, ?)");
             $requete->execute([$email, $empreinte, $prenom, $nom, $telephone]);
 
-            session_regenerate_id(true);
             $_SESSION["client_id"] = $pdo->lastInsertId();
             $_SESSION["client_prenom"] = $prenom;
             $_SESSION["client_nom"] = $nom;
